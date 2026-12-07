@@ -58,8 +58,6 @@ Microsoft Learn pages reviewed on the date above state that Unified Catalog/clas
 
 - https://learn.microsoft.com/en-us/purview/data-governance-purview-portal
 
-## phData alignment, without affiliation
+## Consulting methodology
 
-The project maps its own eight-stage methodology to public consulting themes: assess the existing state, tailor recommendations to the organization, demonstrate governance practically, evaluate technology, support adoption and measure results. It does not reproduce a proprietary delivery framework or claim endorsement.
-
-- https://www.phdata.io/advisory/ai-data-governance/
+The project uses an independent eight-stage methodology: assess the existing state, tailor recommendations to the organization, demonstrate governance practically, evaluate technology, support adoption and measure results.
