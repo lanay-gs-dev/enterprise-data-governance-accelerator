@@ -3,7 +3,7 @@
 ## Completed
 
 - [x] Create standalone public repository; preserve existing repositories and private visibility.
-- [x] Review public phData consulting themes and official vendor integration documentation.
+- [x] Review enterprise governance consulting practices and official vendor integration documentation.
 - [x] Implement synthetic financial-services scenario, eight-stage methodology and eleven-page Streamlit workflow.
 - [x] Implement discovery, maturity/targets, gap analysis, capacity/viability and transparent financial assumptions.
 - [x] Implement CSV profiling, inventory, glossary/metadata drafts, classification/CDE policy and editable owner/steward assignments.
