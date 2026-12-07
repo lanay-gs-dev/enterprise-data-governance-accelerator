@@ -21,7 +21,7 @@ The default provider runs deterministic Python rules. Optional Ollama requests g
 
 ## Explicit limitations
 
-Demo role selection is **not authentication**, RBAC or enterprise separation of duties. A user can select a different role. The audit chain is **not immutable**: a database administrator could rewrite it. No cryptographic signature, external audit anchor or secure identity proof is claimed.
+Demo role selection is **not authentication**, RBAC or enterprise separation of duties. A user can select a different role. The audit chain is **not immutable**: a database administrator could rewrite it, and tail truncation is not detectable without an external anchor. No cryptographic signature, external audit anchor or secure identity proof is claimed.
 
 No production connectors to Atlan, Alation, Collibra, Purview, Snowflake, Jira or ServiceNow exist. Export compatibility is conceptual/schema-oriented, not a vendor-certified integration. Atlan import/app availability, identities, GUIDs, custom fields and workflow semantics must be validated in a tenant before any write.
 

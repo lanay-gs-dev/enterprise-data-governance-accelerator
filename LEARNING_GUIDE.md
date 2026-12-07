@@ -40,7 +40,7 @@ Read `quality.py`. Trace one customer through completeness, source-key uniquenes
 
 ## Session 5 — Understand matching evidence (30 minutes)
 
-Read `mdm.py`. For R001/R002, normalize email/phone, compare DOB and calculate name similarity. Email agreement adds 0.60, DOB agreement 0.25 and identical name 0.15, producing 1.00. This is an explainable score, not a probability.
+Read `mdm.py`. For R001/R002, normalize email/phone, compare DOB and calculate name similarity. Email agreement adds 0.60, DOB agreement 0.25 and identical name 0.15, producing 1.00. This is an explainable score, not a probability. Source-key uniqueness is a different question: two systems can have unique local keys while referring to the same real-world customer.
 
 R005/R006 share contact evidence but have different valid DOB values. Inspect the conflict flag. The hard gate blocks merging even if other signals look strong.
 

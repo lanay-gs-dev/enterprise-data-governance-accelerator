@@ -60,6 +60,7 @@ Each golden field records its selected source row and precedence rule. Correct s
 
 ## Engineering decisions
 
+- **CSV storage types:** source values load as strings to preserve identifiers and formatting defects. The profiler reports pandas storage types; business type validation is explicit in registered rules, not a claim of enterprise schema inference.
 - **SQLite vs DuckDB:** transaction-based review workflow and local persistence favor SQLite. DuckDB would be useful for larger analytical workloads; it is unnecessary for twelve records.
 - **Simple Python services vs agent framework:** approval logic, deterministic scoring and explicit transactions are easy to test and explain. A model never decides whether it may modify data.
 - **Rule-based classification vs model-only classification:** policy evidence remains inspectable and a floor cannot be downgraded by a draft. This does not establish exhaustive sensitive-data detection.

@@ -26,6 +26,7 @@ try:
         page.get_by_text('Master Data Management',exact=True).first.click()
         page.get_by_role('heading',name='Master Data Management',exact=True).wait_for()
         page.get_by_text('Explainable duplicate candidates',exact=True).wait_for()
+        page.get_by_text('matching_evidence',exact=False).wait_for(state='visible')
         page.screenshot(path='screenshots/03-master-data-management.png',full_page=False)
         page.get_by_text('Value Realization',exact=True).first.click()
         page.get_by_role('heading',name='Value Realization',exact=True).wait_for()
