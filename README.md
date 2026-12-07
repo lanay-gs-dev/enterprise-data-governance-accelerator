@@ -1,6 +1,6 @@
 # AI-Enabled Enterprise Data Governance Consulting Accelerator
 
-Independent portfolio project using a fictional financial-services client and synthetic data. **Not a phData product, endorsement or client engagement.**
+Independent portfolio project using a fictional financial-services client and synthetic data. Designed as a reusable, vendor-neutral consulting accelerator.
 
 A working Streamlit application connects consulting discovery and maturity assessment to metadata enrichment, executable quality rules, reviewed MDM golden records, a 30/60/90-day roadmap and transparent value measurement.
 
