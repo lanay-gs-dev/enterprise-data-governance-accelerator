@@ -1,6 +1,6 @@
 # Interview guide
 
-Present this as an independent, AI-assisted portfolio implementation that you have studied and tested. The client, evidence, financial assumptions and approvals in scripted demonstrations are synthetic. Do not imply phData affiliation, a production rollout or real financial benefits.
+Present this as an independent, AI-assisted portfolio implementation that you have studied and tested. The client, evidence, financial assumptions and approvals in scripted demonstrations are synthetic. Do not imply vendor affiliation, a production rollout or real financial benefits.
 
 ## Five-minute application demonstration
 
