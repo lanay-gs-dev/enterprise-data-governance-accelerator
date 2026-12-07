@@ -1,15 +1,32 @@
 # Execution checklist
 
-- [x] Create standalone public repository; preserve existing repositories.
-- [x] Review phData consulting themes and vendor integration documentation.
-- [x] Implement synthetic scenario, eight-stage methodology and eleven-page Streamlit workflow.
-- [x] Implement profiling, quality checks, reviewed corrections, entity matching, survivorship and audit persistence.
-- [x] Implement dynamic consulting deliverables and local model provider boundary.
-- [x] Add domain tests and actual Streamlit runtime tests.
-- [ ] Complete remote test validation and resolve errors.
-- [ ] Capture and inspect genuine application screenshots.
-- [ ] Publish generated example deliverables.
-- [ ] Finish interview, learning, architecture and security documentation.
-- [ ] Record final implemented/simulated/planned capability matrix and test results.
+## Completed
 
-No paid resources, production data, live catalog connections or cloud provisioning are part of this build.
+- [x] Create standalone public repository; preserve existing repositories and private visibility.
+- [x] Review public phData consulting themes and official vendor integration documentation.
+- [x] Implement synthetic financial-services scenario, eight-stage methodology and eleven-page Streamlit workflow.
+- [x] Implement discovery, maturity/targets, gap analysis, capacity/viability and transparent financial assumptions.
+- [x] Implement CSV profiling, inventory, glossary/metadata drafts, classification/CDE policy and editable owner/steward assignments.
+- [x] Implement registered quality checks, reviewed source-backed correction overlays and remeasurement.
+- [x] Implement scored entity matching, DOB conflict blocking, reviewed golden records and field-level survivorship provenance.
+- [x] Implement logical independent-role review, stale-state checks, atomic SQLite writes and hash-linked audit.
+- [x] Implement authored lineage visualization, compatible metadata exports and explicit vendor integration boundaries.
+- [x] Implement backlog/dependencies, 30/60/90 roadmap, resource assumptions, RACI and adoption strategy.
+- [x] Implement KPI/target comparison, duplicate metrics, modeled value and sixteen dynamic consulting reports/ZIP.
+- [x] Implement interchangeable deterministic/local-Ollama drafting providers with structured/policy validation.
+- [x] Pass 29 automated tests, including all eleven Streamlit pages and interactive metadata review.
+- [x] Capture and visually inspect four genuine browser screenshots; resolve MDM capture timing.
+- [x] Publish sixteen generated sample reports and scripted metric evidence.
+- [x] Finish interview guide, incremental learning guide, architecture, evaluation and security documentation.
+- [x] Make incremental GitHub commits and publish exact verification evidence.
+
+## Outstanding limitations / future work
+
+- [ ] Live Ollama inference and held-out human quality evaluation (adapter is implemented; contract tests use mocks).
+- [ ] Authenticated enterprise identity, domain authorization and durable externally anchored audit.
+- [ ] Tenant-tested Atlan import adapter; live Alation/Collibra/Purview/Snowflake integrations.
+- [ ] Production dependency lock/CVE scan, operational monitoring, backup/restore and deployment validation.
+- [ ] Scalable labeled MDM evaluation, source refresh, merge undo and golden-record re-mastering.
+- [ ] New adoption/time observations and independently verified business-benefit realization.
+
+No paid cloud resources, real client data or credentials were used. Compatible exports, simulated identities/approvals and proposed integrations are labeled explicitly.

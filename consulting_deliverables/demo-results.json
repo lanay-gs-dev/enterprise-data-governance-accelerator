@@ -1,0 +1,39 @@
+{
+  "review_mode": "script-simulated; not a real independent human approval",
+  "before": {
+    "metadata_completeness": 55.56,
+    "baseline_metadata": 55.56,
+    "quality_score": 91.67,
+    "baseline_quality": 91.67,
+    "stewardship_coverage": 33.33,
+    "baseline_stewardship": 33.33,
+    "catalog_adoption": 30.0,
+    "discovery_minutes": 30.0,
+    "raw_records": 12,
+    "current_records": 12,
+    "approved_merges": 0,
+    "eligible_baseline_pairs": 3,
+    "duplicate_record_reduction_pct": 0.0,
+    "match_resolution_pct": 0.0,
+    "evidence": "Calculated from synthetic CSV, approved local changes and synthetic usage observations; not production outcomes"
+  },
+  "after": {
+    "metadata_completeness": 69.84,
+    "baseline_metadata": 55.56,
+    "quality_score": 98.18,
+    "baseline_quality": 91.67,
+    "stewardship_coverage": 55.56,
+    "baseline_stewardship": 33.33,
+    "catalog_adoption": 30.0,
+    "discovery_minutes": 30.0,
+    "raw_records": 12,
+    "current_records": 11,
+    "approved_merges": 1,
+    "eligible_baseline_pairs": 3,
+    "duplicate_record_reduction_pct": 8.33,
+    "match_resolution_pct": 33.33,
+    "evidence": "Calculated from synthetic CSV, approved local changes and synthetic usage observations; not production outcomes"
+  },
+  "audit_valid": true
+}
+

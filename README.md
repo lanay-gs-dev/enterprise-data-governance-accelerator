@@ -44,7 +44,21 @@ pytest -q
 python -m scripts.demo --db runtime/scripted-demo.sqlite --output consulting_deliverables
 ```
 
-The scripted demo simulates approval decisions and labels them accordingly. Interactive review is performed in the UI. Test evidence, screenshots, detailed architecture and limitations will be recorded as validation completes.
+The scripted demo simulates approval decisions and labels them accordingly. Interactive review is performed in the UI. See the recorded validation report and screenshot gallery below. The sample deliverables are actual script outputs; their reviewer decisions are explicitly simulated.
+
+## Repository structure
+
+| Location | Contents |
+| --- | --- |
+| `app.py` | Eleven-page interactive application |
+| `accelerator/` | Validated business services and persistence |
+| `data/` | Synthetic source and usage datasets |
+| `tests/` | Domain, provider and Streamlit runtime checks |
+| `scripts/` | Scripted demo and genuine browser capture |
+| `consulting_deliverables/` | Sixteen generated example reports and metric evidence |
+| `docs/` | Architecture, integrations, evaluation and security notes |
+| `screenshots/` | Real Chrome screenshots of the application |
+| `.github/workflows/` | Repeatable test, demo and browser verification |
 
 ## Learn and defend the implementation
 
@@ -54,6 +68,22 @@ The scripted demo simulates approval decisions and labels them accordingly. Inte
 - [Integrations and vendor sources](docs/integrations.md)
 - [Security and limitations](docs/security-and-limitations.md)
 - [Consulting deliverables](consulting_deliverables/)
+- [Implemented/simulated/planned capability matrix](docs/capability-matrix.md)
+- [Validation results](docs/validation.md)
 - [Execution checklist](CHECKLIST.md)
 
 AI-assisted development is disclosed in [AI_ASSISTED_DEVELOPMENT.md](AI_ASSISTED_DEVELOPMENT.md). Use the learning exercises to understand and independently modify the implementation before presenting it as your own technical work.
+
+## Verified results and screenshots
+
+**29 automated tests passed** in [GitHub Actions](https://github.com/lanay-gs-dev/enterprise-data-governance-accelerator/actions/runs/47873839061), including all eleven Streamlit pages and interactive review. Four real Chrome views were captured and visually inspected. [Validation details](docs/validation.md) distinguish tested contracts from unmeasured live-model quality.
+
+![Actual Executive Dashboard](screenshots/01-executive-dashboard.png)
+
+[Metadata editor](screenshots/02-data-catalog.png) · [MDM evidence and golden preview](screenshots/03-master-data-management.png) · [Value Realization](screenshots/04-value-realization.png)
+
+The scripted synthetic pilot moved metadata completeness **55.56% → 69.84%** and quality rule-pass score **91.67% → 98.18%**, with source evidence preserved. It did not manufacture adoption gains or claim realized financial savings. See [generated sample results](consulting_deliverables/demo-results.json).
+
+## Recommended study order
+
+Begin with Learning Guide sessions 1–3, then quality/MDM sessions 4–6 and the business-case exercise in session 8. Rehearse the five-minute demonstration, trace the fifteen-minute technical walkthrough, then complete the code-change exercise in session 10. Be explicit about AI-assisted development and the features you have independently studied.
