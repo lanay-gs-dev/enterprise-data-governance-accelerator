@@ -8,7 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 import pandas as pd
 from accelerator.models import Discovery,Assessment,ValueAssumptions,MetadataDraft
-from accelerator.catalog import seed_catalog
+from accelerator.catalog import seed_catalog,profile
 from accelerator.quality import correction
 from accelerator.mdm import golden_record
 ROOT=Path(__file__).resolve().parents[1]
@@ -70,8 +70,8 @@ class Store:
             db.execute('BEGIN IMMEDIATE')
             if kind=='metadata':
                 if target not in {c['name'] for c in self._get(db,'catalog')}:raise ValueError('Unknown column')
-                payload=MetadataDraft.model_validate(payload).model_dump()
-            if kind=='quality':payload=correction(self._frame(db),target,payload['field'],payload['value'])
+                payload=self._validate_metadata(db,target,payload)
+            if kind=='quality':payload=self._validate_correction(db,target,payload)
             if kind=='merge':
                 self._validate_merge(db,payload['members']);payload={'members':sorted(payload['members'])}
             rev=self._get(db,'revision')
@@ -80,6 +80,18 @@ class Store:
             pid=str(uuid4());db.execute('INSERT INTO proposals VALUES (?,?,?,?,?,?,?)',(pid,kind,target,canonical(payload),proposer,'pending',rev))
             self._audit(db,'proposal_created',proposer,{'id':pid,'kind':kind,'target':target,'revision':rev})
             return pid
+    def _validate_metadata(self,db,target,payload):
+        data=MetadataDraft.model_validate(payload).model_dump()
+        evidence=next((p for p in profile(self._frame(db)) if p['column']==target),None)
+        if evidence is None:raise ValueError('Unknown column')
+        ranks={'Internal':0,'Confidential':1,'Restricted':2}
+        if ranks[data['classification']]<ranks[evidence['classification']]:raise ValueError('Classification below observed policy floor')
+        if evidence['critical_candidate'] and not data['critical']:raise ValueError('Critical data element policy requires exception review, not supported here')
+        return data
+    def _validate_correction(self,db,target,payload):
+        if target in {m for g in self._get(db,'goldens') for m in g['members']}:
+            raise ValueError('Already mastered: correct source evidence before merging; re-master workflow is not implemented')
+        return correction(self._frame(db),target,payload['field'],payload['value'])
     def _validate_merge(self,db,members):
         used={m for g in self._get(db,'goldens') for m in g['members']}
         if used & set(members):raise ValueError('Source record already belongs to an approved golden record')
@@ -97,12 +109,12 @@ class Store:
             if approve:
                 if revision!=self._get(db,'revision'):raise ValueError('Stale proposal: refresh and propose again')
                 if kind=='metadata':
-                    validated=MetadataDraft.model_validate(payload).model_dump();catalog=self._get(db,'catalog')
+                    validated=self._validate_metadata(db,target,payload);catalog=self._get(db,'catalog')
                     for col in catalog:
                         if col['name']==target:col.update(validated,status='approved')
                     self._put(db,'catalog',catalog)
                 elif kind=='quality':
-                    validated=correction(self._frame(db),target,payload['field'],payload['value'])
+                    validated=self._validate_correction(db,target,payload)
                     self._put(db,'overrides',self._get(db,'overrides')+[validated])
                 else:self._put(db,'goldens',self._get(db,'goldens')+[self._validate_merge(db,payload['members'])])
                 self._put(db,'revision',revision+1)

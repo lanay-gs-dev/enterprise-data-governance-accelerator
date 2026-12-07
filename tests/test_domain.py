@@ -178,3 +178,9 @@ def test_model_cannot_downgrade_or_inject_schema(store):
         def __exit__(self,*a):pass
         def read(self,n):return json.dumps({'response':json.dumps(invalid)}).encode()
     with patch('urllib.request.urlopen',return_value=Response()),pytest.raises(ValueError,match='downgrade'):OllamaProvider().draft('dob',profile_row)
+
+def test_policy_floor_and_post_master_correction_blocked(store):
+    with pytest.raises(ValueError,match='policy floor'):store.propose('metadata','email',{**draft(store),'classification':'Internal'})
+    pid=store.propose('merge','pair',{'members':['R001','R002']})
+    store.decide(pid,'Domain Owner',True,'Verified synthetic evidence')
+    with pytest.raises(ValueError,match='Already mastered'):store.propose('quality','R001',{'field':'email','value':'new@example.test'})

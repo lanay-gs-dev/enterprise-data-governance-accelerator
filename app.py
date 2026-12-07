@@ -121,8 +121,19 @@ elif page=='Data Catalog and Metadata':
         except Exception as exc:st.error('Draft generation failed: '+str(exc))
     draft=st.session_state.get('metadata_draft')
     if draft and draft['column']==name:
-        st.caption(draft['provider']);st.json(draft['payload'])
-        if st.button('Submit metadata for approval'):notify(lambda:store.propose('metadata',name,draft['payload'],role))
+        st.caption(draft['provider'])
+        with st.form('metadata_review_draft'):
+            content=draft['payload']
+            description=st.text_area('Draft business definition',content['description'])
+            term=st.text_input('Business glossary term',content['glossary_term'])
+            owner=st.text_input('Accountable data owner',content['owner'])
+            steward=st.text_input('Assigned data steward',content['steward'])
+            levels=['Internal','Confidential','Restricted']
+            classification=st.selectbox('Proposed classification',levels,index=levels.index(content['classification']))
+            critical=st.checkbox('Critical data element candidate',value=content['critical'])
+            rationale=st.text_area('Draft rationale / business evidence',content['rationale'])
+            if st.form_submit_button('Submit metadata for approval'):
+                notify(lambda:store.propose('metadata',name,MetadataDraft(description=description,glossary_term=term,owner=owner,steward=steward,classification=classification,critical=critical,rationale=rationale).model_dump(),role))
     st.download_button('Export Atlan-shaped JSON (not live integration)',json.dumps(atlan_export(catalog),indent=2),'atlan-compatible-metadata.json','application/json')
     st.download_button('Export neutral data dictionary CSV',safe_csv(pd.DataFrame(catalog)),'data-dictionary.csv','text/csv')
     st.subheader('Source-to-target lineage')

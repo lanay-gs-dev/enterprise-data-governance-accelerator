@@ -17,3 +17,19 @@ jobs:
       - run: python -m pip install -e '.[dev]'
       - run: pytest -q
       - run: python -m scripts.demo --db runtime/ci-demo.sqlite --output consulting_deliverables
+      - name: Generate dynamic sample deliverable evidence
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          for p in sorted(pathlib.Path('consulting_deliverables').glob('*')):
+              print('DELIVERABLE_JSON '+json.dumps({'path':str(p),'content':p.read_text()}))
+          PY
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify real browser and capture screenshots
+        run: python -m scripts.capture_screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consulting-demo-and-screenshots
+          path: |
+            consulting_deliverables/
+            screenshots/
