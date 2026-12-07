@@ -1,6 +1,6 @@
 # AI-assisted development disclosure
 
-This portfolio implementation was developed with substantial AI assistance for code, tests, scenario data, documentation and review. It is an independent learning and demonstration project, not evidence of an unassisted client delivery or phData engagement.
+This portfolio implementation was developed with substantial AI assistance for code, tests, scenario data, documentation and review. It is an independent learning and demonstration project, not evidence of an unassisted client delivery or an actual client engagement.
 
 The repository owner should run the application, trace core services, complete `LEARNING_GUIDE.md`, change at least one rule with a regression test, and explain limitations before presenting independent implementation expertise. Generated code is subject to testing and review; AI assistance does not prove correctness.
 
