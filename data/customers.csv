@@ -1,0 +1,13 @@
+record_id,source,source_customer_id,full_name,email,phone,dob,annual_income,updated_at
+R001,CORE,C1001,Avery Stone,avery.stone@example.test,2025550101,1985-03-12,82000,2026-11-01
+R002,CRM,M2001,Avery Stone, avery.stone@example.test ,202-555-0101,1985-03-12,80000,2026-11-20
+R003,CORE,C1002,Maya Brooks,maya.brooks@example.test,2025550102,1990-08-05,95000,2026-11-05
+R004,CRM,M2002,Maya Brook,maya.brooks@example.test,2025550102,1990-08-05,94000,2026-11-21
+R005,CORE,C1003,Jordan Vale,jordan.vale@example.test,2025550103,1982-06-18,72000,2026-11-06
+R006,CRM,M2003,Jordan Vale,jordan.vale@example.test,2025550103,1972-06-18,72000,2026-11-22
+R007,CORE,C1004,Samira Lake,samira.lake@example.test,2025550104,1988-02-09,68000,2026-11-07
+R008,CRM,M2004,Samira Lake,samira.lake@example.test,2025550104,1988-02-09,67000,2026-11-23
+R009,CRM,M2005,Casey Reed,casey.reed.example.test,2025550105,1995-09-10,-100,2026-11-24
+R010,CRM,M2006,Devon Lane,,2025550106,1992-10-11,61000,2026-11-25
+R011,CORE,C1007,Robin Ellis,robin.ellis@example.test,2025550107,not-a-date,77000,2026-11-08
+R012,CRM,M2008,Taylor Moss,taylor.moss@example.test,2025550108,1989-12-01,69000,2026-11-26
