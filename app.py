@@ -27,7 +27,7 @@ with st.sidebar:
     st.caption('Role selector simulates duties; no authenticated identity. No paid services or API keys.')
     st.caption(f'Revision {store.get("revision")} · Audit chain '+('valid' if store.audit_valid() else 'FAILED'))
 d=store.get('discovery');a=store.get('assessment');v=store.get('value');m=metrics(store)
-st.caption('INDEPENDENT PORTFOLIO PROJECT · NOT A PHDATA PRODUCT OR CLIENT ENGAGEMENT')
+st.caption('INDEPENDENT PORTFOLIO PROJECT · SYNTHETIC CLIENT DATA')
 st.title(page)
 st.caption('Business-led governance, working technical evidence and measurable pilot decisions. Synthetic data only.')
 
