@@ -12,7 +12,7 @@ try:
         except Exception:time.sleep(.5)
     else:raise RuntimeError('Streamlit did not become healthy')
     with sync_playwright() as p:
-        browser=p.chromium.launch(headless=True)
+        browser=p.chromium.launch(channel='chrome',headless=True)
         page=browser.new_page(viewport={'width':1440,'height':1100},device_scale_factor=1)
         page.goto('http://127.0.0.1:8501',wait_until='networkidle')
         page.get_by_role('heading',name='Executive Dashboard',exact=True).wait_for()
